@@ -886,14 +886,14 @@ function makePageParts( )
         page.makeActionBinding( surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage )
     }
 
+    var subPageFocusQC = makeSubPage(knobSubPageArea, 'Focus QC')
+    var subPageTrackQC = makeSubPage(knobSubPageArea, 'Track QC')
+
     // Create the subppages for each of the eight parts.
     for( var subPageIdx = 0; subPageIdx < numParts; ++subPageIdx )
     {
-        var nameSubPage = 'Knob Page ' + (subPageIdx + 1).toString( )
-        var subPagePart = makeSubPage( knobSubPageArea, nameSubPage )
-
-        nameSubPage = 'Fader Page' + (subPageIdx + 1).toString( )
-        subPagePart = makeSubPage( faderSubpageArea, nameSubPage )
+        var nameSubPage = 'Fader Page' + (subPageIdx + 1).toString( )
+        var subPagePart = makeSubPage( faderSubpageArea, nameSubPage )
     }
 
     bindControls( )
