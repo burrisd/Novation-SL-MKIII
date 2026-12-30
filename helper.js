@@ -192,7 +192,7 @@ function resetDisplay( activeDevice, outPort )
     {
         for( var k = 0; k <= 3; ++k )
         {
-            outPort.sendMidi( activeDevice, make_Sysex_displaySetTextOfColumn( i, k, '' ) )
+            outPort.sendMidi( activeDevice, make_Sysex_displaySetTextOfColumn( i, k, ' ' ) )
             outPort.sendMidi( activeDevice, make_Sysex_setDisplayColorOfColumn( i, k, 127, 127, 127 ) )
         }
     }
