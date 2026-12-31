@@ -716,9 +716,9 @@ function makePageWithDefaults( name )
  *
  * @return  Constructed selected track page.
  */
-function makePageSelectedTrack( )
+function makePageTrackQC( )
 {
-    var page                 = makePageWithDefaults( 'Selected Track' )
+    var page                 = makePageWithDefaults( 'Track QC' )
     var selectedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
 
     /**
@@ -865,8 +865,8 @@ function makePageMixer( )
  *
  * @return Created page.
  */
-function makePageParts() {
-    var page = makePageWithDefaults('Parts')
+function makePageFocusQC() {
+    var page = makePageWithDefaults('Focus QC')
     var numParts = 8
 
     var hostMixerBankZone = page.mHostAccess.mMixConsole.makeMixerBankZone()
@@ -899,8 +899,8 @@ function makePageParts() {
 
 // Create the driver pages. Each created page must bind to the navigation!
 var pageMixer         = makePageMixer( )
-var pageSelectedTrack = makePageSelectedTrack( )
-var pageParts         = makePageParts( )
+var pageSelectedTrack = makePageTrackQC( )
+var pageParts         = makePageFocusQC( )
 
 
 /**
