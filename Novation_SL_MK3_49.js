@@ -869,28 +869,27 @@ function makePageFocusQC() {
     var page = makePageWithDefaults('Focus QC')
     var numParts = 8
 
-    var hostMixerBankZone = page.mHostAccess.mMixConsole.makeMixerBankZone()
-        .excludeInputChannels()
-        .excludeOutputChannels()
-
-    function bindChannelBankItem(index) {
-        var channelBankItem = hostMixerBankZone.makeMixerBankChannel()
-        var knobValue = surfaceElements.knobStrips[index].knob.mSurfaceValue
-
-        for(var qcIdx = 0; qcIdx < 8; ++qcIdx) {
-            page.makeValueBinding(
-                knobValue,
-                channelBankItem.mQuickControls.getByIndex(qcIdx)
-            )
-        }
-    }
+    // Get the focused track's mixer channel — this updates automatically
+    var focusedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
 
     function bindControls() {
-        for(var i = 0; i < numParts; ++i) {
-            bindChannelBankItem(i)
+        // Each knob controls one quick control of the focused track
+        for (var idx = 0; idx < numParts; idx++) {
+            page.makeValueBinding(
+                surfaceElements.knobStrips[idx].knob.mSurfaceValue,
+                focusedTrackChannel.mQuickControls.getByIndex(idx)
+            )
         }
-        page.makeActionBinding(surfaceElements.btn_prevDriverPage.mSurfaceValue, deviceDriver.mAction.mPrevPage)
-        page.makeActionBinding(surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage)
+
+        // Navigation
+        page.makeActionBinding(
+            surfaceElements.btn_prevDriverPage.mSurfaceValue,
+            deviceDriver.mAction.mPrevPage
+        )
+        page.makeActionBinding(
+            surfaceElements.btn_nextDriverPage.mSurfaceValue,
+            deviceDriver.mAction.mNextPage
+        )
     }
 
     bindControls()
