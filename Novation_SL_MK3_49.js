@@ -865,39 +865,35 @@ function makePageMixer( )
  *
  * @return Created page.
  */
-function makePageParts( )
-{
-    // Create "Parts" page with the common controls.
-    var page             = makePageWithDefaults( 'Parts' )
-    var numParts         = 8
+function makePageParts() {
+    var page = makePageWithDefaults('Parts')
+    var numParts = 8
 
-    // Create the parts subpage area to contain the subpages.
-    var knobSubPageArea  = page.makeSubPageArea( 'Knob Area' )
-    var faderSubpageArea = page.makeSubPageArea( 'Fader Area' )
+    var hostMixerBankZone = page.mHostAccess.mMixConsole.makeMixerBankZone()
+        .excludeInputChannels()
+        .excludeOutputChannels()
 
-    function bindControls( )
-    {
-        // Make the bindings to traverse SL Parts. Each Part is a subpage.
-        page.makeActionBinding( surfaceElements.btn_prevKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mPrev )
-        page.makeActionBinding( surfaceElements.btn_nextKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mNext )
-        page.makeActionBinding( surfaceElements.btn_prevFaderSubPage.mSurfaceValue, faderSubpageArea.mAction.mPrev )
-        page.makeActionBinding( surfaceElements.btn_nextFaderSubPage.mSurfaceValue, faderSubpageArea.mAction.mNext )
-        page.makeActionBinding( surfaceElements.btn_prevDriverPage.mSurfaceValue, deviceDriver.mAction.mPrevPage )
-        page.makeActionBinding( surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage )
+    function bindChannelBankItem(index) {
+        var channelBankItem = hostMixerBankZone.makeMixerBankChannel()
+        var knobValue = surfaceElements.knobStrips[index].knob.mSurfaceValue
+
+        for(var qcIdx = 0; qcIdx < 8; ++qcIdx) {
+            page.makeValueBinding(
+                knobValue,
+                channelBankItem.mQuickControls.getByIndex(qcIdx)
+            )
+        }
     }
 
-    var subPageFocusQC = makeSubPage(knobSubPageArea, 'Focus QC')
-    var subPageTrackQC = makeSubPage(knobSubPageArea, 'Track QC')
-
-    // Create the subppages for each of the eight parts.
-    for( var subPageIdx = 0; subPageIdx < numParts; ++subPageIdx )
-    {
-        var nameSubPage = 'Fader Page' + (subPageIdx + 1).toString( )
-        var subPagePart = makeSubPage( faderSubpageArea, nameSubPage )
+    function bindControls() {
+        for(var i = 0; i < numParts; ++i) {
+            bindChannelBankItem(i)
+        }
+        page.makeActionBinding(surfaceElements.btn_prevDriverPage.mSurfaceValue, deviceDriver.mAction.mPrevPage)
+        page.makeActionBinding(surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage)
     }
 
-    bindControls( )
-
+    bindControls()
     return page
 }
 
@@ -941,6 +937,8 @@ pageSelectedTrack.mOnActivate = function( context )
 
     console.log( 'Page ' + newPage )
     lcdApi.resetDisplays( context, midiOutput )
+    
+    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, 'Track QC')
 }
 
 /**
@@ -954,6 +952,8 @@ pageParts.mOnActivate = function( context )
 
     console.log( 'Page ' + newPage )
     lcdApi.resetDisplays( context, midiOutput )
+    
+    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, 'Focus QC')
 }
 
 
