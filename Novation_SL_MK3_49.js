@@ -912,8 +912,6 @@ pageMixer.mOnActivate = function( context )
     var newPage  = 'Mixer'
     context.setState( 'Current Page', newPage )
 
-    console.log( 'Page ' + newPage )
-
     lcdApi.resetDisplays( context, midiOutput )
 
     /* Currently there is no subpage for the fader
@@ -932,13 +930,12 @@ pageMixer.mOnActivate = function( context )
 pageSelectedTrack.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
-    var newPage  = 'Selected Track'
+    var newPage  = 'Track QC'
     context.setState( 'Current Page ', newPage )
 
-    console.log( 'Page ' + newPage )
     lcdApi.resetDisplays( context, midiOutput )
     
-    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, 'Track QC')
+    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, newPage)
 }
 
 /**
@@ -947,13 +944,12 @@ pageSelectedTrack.mOnActivate = function( context )
 pageParts.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
-    var newPage  = 'Parts'
+    var newPage  = 'Focus QC'
     context.setState( 'Current Page', newPage )
 
-    console.log( 'Page ' + newPage )
     lcdApi.resetDisplays( context, midiOutput )
     
-    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, 'Focus QC')
+    lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, newPage)
 }
 
 
