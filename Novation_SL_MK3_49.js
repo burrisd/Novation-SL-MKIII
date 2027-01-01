@@ -880,27 +880,20 @@ function makePageFocusQC() {
     var page = deviceDriver.mMapping.makePage('Focus QC')
     var numParts = 8
 
-    // Device label
-    if ( NUM_PIANO_KEYS == NUM_KEYS_49 )
-    {
+    if ( NUM_PIANO_KEYS == NUM_KEYS_49 ) {
         page.setLabelFieldText(surfaceElements.deviceLabel, "49SL MKIII")
-    }
-    else
-    {
+    } else {
         page.setLabelFieldText(surfaceElements.deviceLabel, "61SL MKIII")
     }
 
-    // Focused track's mixer channel
-    var focusedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
-
     function bindControls() {
-        // Knobs -> 8 quick controls of focused track
-        //for (var idx = 0; idx < numParts; idx++) {
-        //    page.makeValueBinding(
-        //        surfaceElements.knobStrips[idx].knob.mSurfaceValue,
-        //        focusedTrackChannel.mQuickControls.getByIndex(idx)
-        //    )
-        //}
+        // Knobs -> 8 focused quick controls
+        for (var idx = 0; idx < numParts; idx++) {
+            page.makeValueBinding(
+                surfaceElements.knobStrips[idx].knob.mSurfaceValue,
+                page.mHostAccess.mFocusedQuickControls.getByIndex(idx)
+            )
+        }
 
         // Navigation
         page.makeActionBinding(
@@ -924,7 +917,6 @@ function makePageFocusQC() {
     bindControls()
     return page
 }
-
 // Create the driver pages. Each created page must bind to the navigation!
 var pageMixer         = makePageMixer( )
 var pageSelectedTrack = makePageTrackQC( )
