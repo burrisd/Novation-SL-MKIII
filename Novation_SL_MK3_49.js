@@ -413,7 +413,7 @@ function makeKnobStrip( knobIndex, x, y )
         lcdApi.displayText( context, SMALL_LCD_OFFSET + knobIndex, define.lcdId.knob.text.TEXT_2, valueTitle )
         lcdApi.displayText( context, SMALL_LCD_OFFSET + knobIndex, define.lcdId.knob.text.TEXT_1, objectTitle )
 
-        var msg = lcdApi.notification( context, 'Version', 'v1.0.1' )
+        var msg = lcdApi.notification( context, 'Version', 'v1.1.0' )
     }
     /**
      * Callback for when button value changes.
@@ -648,12 +648,10 @@ var surfaceElements = makeSurfaceElements( )
  *
  * @return Constructed page.
  */
-function makePageWithDefaults( name )
-{
-    var page            = deviceDriver.mMapping.makePage( name )
-    var numParts        = 8;
+function makePageWithDefaults(name) {
+    var page = deviceDriver.mMapping.makePage(name)
+    var numParts = 8
 
-    // Create device label.
     if ( NUM_PIANO_KEYS == NUM_KEYS_61 )
     {
         page.setLabelFieldText(surfaceElements.deviceLabel, "61SL MKIII")
@@ -663,49 +661,34 @@ function makePageWithDefaults( name )
         page.setLabelFieldText(surfaceElements.deviceLabel, "49SL MKIII")
     }
 
-    /* Bind the buttons for SL Part selection. Each part selection
-     * selects the associated Cubase track for the part.
-     */
-    var hostMixerBankZone   = page.mHostAccess.mMixConsole.makeMixerBankZone( )
-        .excludeInputChannels( )
-        .excludeOutputChannels( )
+    // Mixer page only — auto-bind knob select buttons to track selection
+    var hostMixerBankZone = page.mHostAccess.mMixConsole.makeMixerBankZone()
+        .excludeInputChannels()
+        .excludeOutputChannels()
 
-    /**
-     * Bind controls.
-     */
-    function bindControls( )
-    {
-        /**
-         * Bind the Host mixer track to the selection buttons.
-         */
-        function bindChannelBankItem( index )
-        {
-            var channelBankItem     = hostMixerBankZone.makeMixerBankChannel( )
-            var selectedButtonValue = surfaceElements.knobStrips[ index ].button.mSurfaceValue;
-
-            // Bind the Cubase selected track with the currently selected button.
-            page.makeValueBinding( selectedButtonValue, channelBankItem.mValue.mSelected )
-        }
-        for (var i = 0; i < numParts; ++i)
-        {
-            bindChannelBankItem( i )
+    function bindControls() {
+        function bindChannelBankItem(index) {
+            var channelBankItem = hostMixerBankZone.makeMixerBankChannel()
+            var selectedButtonValue = surfaceElements.knobStrips[index].button.mSurfaceValue
+            page.makeValueBinding(selectedButtonValue, channelBankItem.mValue.mSelected)
         }
 
+        for (var i = 0; i < numParts; ++i) {
+            bindChannelBankItem(i)
+        }
 
-        // Bind the Host transport to the transport controls.
-        page.makeValueBinding( surfaceElements.transport.btnRewind.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRewind )
-        page.makeValueBinding( surfaceElements.transport.btnForward.mSurfaceValue, page.mHostAccess.mTransport.mValue.mForward )
-        page.makeValueBinding( surfaceElements.transport.btnStop.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStop ).setTypeToggle( )
-        page.makeValueBinding( surfaceElements.transport.btnStart.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStart ).setTypeToggle( )
-        page.makeValueBinding( surfaceElements.transport.btnCycle.mSurfaceValue, page.mHostAccess.mTransport.mValue.mCycleActive ).setTypeToggle( )
-        page.makeValueBinding( surfaceElements.transport.btnRecord.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRecord ).setTypeToggle( )
+        // Transport bindings
+        page.makeValueBinding(surfaceElements.transport.btnRewind.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRewind)
+        page.makeValueBinding(surfaceElements.transport.btnForward.mSurfaceValue, page.mHostAccess.mTransport.mValue.mForward)
+        page.makeValueBinding(surfaceElements.transport.btnStop.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStop).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnStart.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStart).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnCycle.mSurfaceValue, page.mHostAccess.mTransport.mValue.mCycleActive).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnRecord.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRecord).setTypeToggle()
     }
 
-    bindControls( )
-
+    bindControls()
     return page
 }
-
 
 /**
  * Constuct a page for controls on the selected track. This page
@@ -716,27 +699,55 @@ function makePageWithDefaults( name )
  *
  * @return  Constructed selected track page.
  */
-function makePageTrackQC( )
+function makePageTrackQC()
 {
-    var page                 = makePageWithDefaults( 'Track QC' )
-    var selectedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
+    var page = deviceDriver.mMapping.makePage('Track QC')
+    var numParts = 8
 
-    /**
-     * Bind controls.
-     */
-    function bindControls( )
+    // Device label
+    if ( NUM_PIANO_KEYS == NUM_KEYS_49 )
     {
-        for( var idx = 0; idx < surfaceElements.knobStrips.length; ++idx )
-        {
-            page.makeValueBinding( surfaceElements.knobStrips[ idx ].knob.mSurfaceValue, selectedTrackChannel.mQuickControls.getByIndex( idx ) )
-        }
-
-        page.makeActionBinding( surfaceElements.btn_prevDriverPage.mSurfaceValue, deviceDriver.mAction.mPrevPage )
-        page.makeActionBinding( surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage )
+        page.setLabelFieldText(surfaceElements.deviceLabel, "49SL MKIII")
+    }
+    else
+    {
+        page.setLabelFieldText(surfaceElements.deviceLabel, "61SL MKIII")
     }
 
-    bindControls( )
+    // Selected track's mixer channel
+    var selectedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
 
+    function bindControls()
+    {
+        // Knobs -> 8 quick controls of selected track
+        for (var idx = 0; idx < numParts; ++idx)
+        {
+            page.makeValueBinding(
+                surfaceElements.knobStrips[idx].knob.mSurfaceValue,
+                selectedTrackChannel.mQuickControls.getByIndex(idx)
+            )
+        }
+
+        // Navigation
+        page.makeActionBinding(
+            surfaceElements.btn_prevDriverPage.mSurfaceValue,
+            deviceDriver.mAction.mPrevPage
+        )
+        page.makeActionBinding(
+            surfaceElements.btn_nextDriverPage.mSurfaceValue,
+            deviceDriver.mAction.mNextPage
+        )
+
+        // Transport
+        page.makeValueBinding(surfaceElements.transport.btnRewind.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRewind)
+        page.makeValueBinding(surfaceElements.transport.btnForward.mSurfaceValue, page.mHostAccess.mTransport.mValue.mForward)
+        page.makeValueBinding(surfaceElements.transport.btnStop.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStop).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnStart.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStart).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnCycle.mSurfaceValue, page.mHostAccess.mTransport.mValue.mCycleActive).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnRecord.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRecord).setTypeToggle()
+    }
+
+    bindControls()
     return page
 }
 
@@ -866,18 +877,21 @@ function makePageMixer( )
  * @return Created page.
  */
 function makePageFocusQC() {
-    var page = makePageWithDefaults('Focus QC')
+    var page = deviceDriver.mMapping.makePage('Focus QC')
     var numParts = 8
 
-    // Get the focused track's mixer channel — this updates automatically
-    var focusedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
+    if ( NUM_PIANO_KEYS == NUM_KEYS_49 ) {
+        page.setLabelFieldText(surfaceElements.deviceLabel, "49SL MKIII")
+    } else {
+        page.setLabelFieldText(surfaceElements.deviceLabel, "61SL MKIII")
+    }
 
     function bindControls() {
-        // Each knob controls one quick control of the focused track
+        // Knobs -> 8 focused quick controls
         for (var idx = 0; idx < numParts; idx++) {
             page.makeValueBinding(
                 surfaceElements.knobStrips[idx].knob.mSurfaceValue,
-                focusedTrackChannel.mQuickControls.getByIndex(idx)
+                page.mHostAccess.mFocusedQuickControls.getByIndex(idx)
             )
         }
 
@@ -890,16 +904,23 @@ function makePageFocusQC() {
             surfaceElements.btn_nextDriverPage.mSurfaceValue,
             deviceDriver.mAction.mNextPage
         )
+
+        // Transport
+        page.makeValueBinding(surfaceElements.transport.btnRewind.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRewind)
+        page.makeValueBinding(surfaceElements.transport.btnForward.mSurfaceValue, page.mHostAccess.mTransport.mValue.mForward)
+        page.makeValueBinding(surfaceElements.transport.btnStop.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStop).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnStart.mSurfaceValue, page.mHostAccess.mTransport.mValue.mStart).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnCycle.mSurfaceValue, page.mHostAccess.mTransport.mValue.mCycleActive).setTypeToggle()
+        page.makeValueBinding(surfaceElements.transport.btnRecord.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRecord).setTypeToggle()
     }
 
     bindControls()
     return page
 }
-
 // Create the driver pages. Each created page must bind to the navigation!
-var pageMixer         = makePageMixer( )
-var pageSelectedTrack = makePageTrackQC( )
-var pageParts         = makePageFocusQC( )
+var pageMixer      = makePageMixer( )
+var pageTrackQC    = makePageTrackQC( )
+var pageFocusQC    = makePageFocusQC( )
 
 
 /**
@@ -926,7 +947,7 @@ pageMixer.mOnActivate = function( context )
 /**
  * Activation callback for selected track page.
  */
-pageSelectedTrack.mOnActivate = function( context )
+pageTrackQC.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
     var newPage  = 'Track QC'
@@ -938,9 +959,9 @@ pageSelectedTrack.mOnActivate = function( context )
 }
 
 /**
- * Activation callback for the Parts page.
+ * Activation callback for the Focus QC page.
  */
-pageParts.mOnActivate = function( context )
+pageFocusQC.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
     var newPage  = 'Focus QC'
