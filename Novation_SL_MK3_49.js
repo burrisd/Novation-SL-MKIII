@@ -413,7 +413,7 @@ function makeKnobStrip( knobIndex, x, y )
         lcdApi.displayText( context, SMALL_LCD_OFFSET + knobIndex, define.lcdId.knob.text.TEXT_2, valueTitle )
         lcdApi.displayText( context, SMALL_LCD_OFFSET + knobIndex, define.lcdId.knob.text.TEXT_1, objectTitle )
 
-        var msg = lcdApi.notification( context, 'Version', 'v1.0.1' )
+        var msg = lcdApi.notification( context, 'Version', 'v1.1.0' )
     }
     /**
      * Callback for when button value changes.
@@ -918,9 +918,9 @@ function makePageFocusQC() {
     return page
 }
 // Create the driver pages. Each created page must bind to the navigation!
-var pageMixer         = makePageMixer( )
-var pageSelectedTrack = makePageTrackQC( )
-var pageParts         = makePageFocusQC( )
+var pageMixer      = makePageMixer( )
+var pageTrackQC    = makePageTrackQC( )
+var pageFocusQC    = makePageFocusQC( )
 
 
 /**
@@ -947,7 +947,7 @@ pageMixer.mOnActivate = function( context )
 /**
  * Activation callback for selected track page.
  */
-pageSelectedTrack.mOnActivate = function( context )
+pageTrackQC.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
     var newPage  = 'Track QC'
@@ -959,9 +959,9 @@ pageSelectedTrack.mOnActivate = function( context )
 }
 
 /**
- * Activation callback for the Parts page.
+ * Activation callback for the Focus QC page.
  */
-pageParts.mOnActivate = function( context )
+pageFocusQC.mOnActivate = function( context )
 {
     var fromPage = context.getState( 'Current Page' )
     var newPage  = 'Focus QC'
