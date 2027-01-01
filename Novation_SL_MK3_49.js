@@ -648,9 +648,8 @@ var surfaceElements = makeSurfaceElements( )
  *
  * @return Constructed page.
  */
-function makePageWithDefaults( name )
-{
-    var page            = deviceDriver.mMapping.makePage( name )
+function makePageWithDefaults(name, skipAutoMapping) {
+    var page            = deviceDriver.mMapping.makePage(name)
     var numParts        = 8;
 
     // Create device label.
@@ -686,12 +685,14 @@ function makePageWithDefaults( name )
             // Bind the Cubase selected track with the currently selected button.
             page.makeValueBinding( selectedButtonValue, channelBankItem.mValue.mSelected )
         }
-        for (var i = 0; i < numParts; ++i)
-        {
-            bindChannelBankItem( i )
+
+        // Only auto-map if skipAutoMapping is not true
+        if ( !skipAutoMapping ) {
+            for (var i = 0; i < numParts; ++i)
+            {
+                bindChannelBankItem( i )
+            }
         }
-
-
         // Bind the Host transport to the transport controls.
         page.makeValueBinding( surfaceElements.transport.btnRewind.mSurfaceValue, page.mHostAccess.mTransport.mValue.mRewind )
         page.makeValueBinding( surfaceElements.transport.btnForward.mSurfaceValue, page.mHostAccess.mTransport.mValue.mForward )
@@ -718,7 +719,7 @@ function makePageWithDefaults( name )
  */
 function makePageTrackQC( )
 {
-    var page                 = makePageWithDefaults( 'Track QC' )
+    var page                 = makePageWithDefaults( 'Track QC', true )
     var selectedTrackChannel = page.mHostAccess.mTrackSelection.mMixerChannel
 
     /**
@@ -866,7 +867,7 @@ function makePageMixer( )
  * @return Created page.
  */
 function makePageFocusQC() {
-    var page = makePageWithDefaults('Focus QC')
+    var page = makePageWithDefaults('Focus QC', true)
     var numParts = 8
 
     // Get the focused track's mixer channel — this updates automatically
