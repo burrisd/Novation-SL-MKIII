@@ -895,12 +895,12 @@ function makePageFocusQC() {
 
     function bindControls() {
         // Knobs -> 8 quick controls of focused track
-        for (var idx = 0; idx < numParts; idx++) {
-            page.makeValueBinding(
-                surfaceElements.knobStrips[idx].knob.mSurfaceValue,
-                focusedTrackChannel.mQuickControls.getByIndex(idx)
-            )
-        }
+        //for (var idx = 0; idx < numParts; idx++) {
+        //    page.makeValueBinding(
+        //        surfaceElements.knobStrips[idx].knob.mSurfaceValue,
+        //        focusedTrackChannel.mQuickControls.getByIndex(idx)
+        //    )
+        //}
 
         // Navigation
         page.makeActionBinding(
