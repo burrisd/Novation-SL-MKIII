@@ -730,11 +730,11 @@ function makePageTrackQC()
 
         // Navigation
         page.makeActionBinding(
-            surfaceElements.btn_prevDriverPage.mSurfaceValue,
+            surfaceElements.btn_prevKnobSubPage.mSurfaceValue,
             deviceDriver.mAction.mPrevPage
         )
         page.makeActionBinding(
-            surfaceElements.btn_nextDriverPage.mSurfaceValue,
+            surfaceElements.btn_nextKnobSubPage.mSurfaceValue,
             deviceDriver.mAction.mNextPage
         )
 
@@ -851,10 +851,10 @@ function makePageMixer( )
     function bindControls( )
     {
         // Binding for subpage navigation.
-        page.makeActionBinding( surfaceElements.btn_prevKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mPrev )
-        page.makeActionBinding( surfaceElements.btn_nextKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mNext )
-        page.makeActionBinding( surfaceElements.btn_prevDriverPage.mSurfaceValue, deviceDriver.mAction.mPrevPage )
-        page.makeActionBinding( surfaceElements.btn_nextDriverPage.mSurfaceValue, deviceDriver.mAction.mNextPage )
+        //page.makeActionBinding( surfaceElements.btn_prevKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mPrev )
+        //page.makeActionBinding( surfaceElements.btn_nextKnobSubPage.mSurfaceValue, knobSubPageArea.mAction.mNext )
+        page.makeActionBinding( surfaceElements.btn_prevKnobSubPage.mSurfaceValue, deviceDriver.mAction.mPrevPage )
+        page.makeActionBinding( surfaceElements.btn_nextKnobSubPage.mSurfaceValue, deviceDriver.mAction.mNextPage )
         //page.makeActionBinding(surfaceElements.btn_prevFaderSubPage.mSurfaceValue, faderSubpageArea.mAction.mPrev)
         //page.makeActionBinding(surfaceElements.btn_nextFaderSubPage.mSurfaceValue, faderSubpageArea.mAction.mNext)
 
@@ -897,11 +897,11 @@ function makePageFocusQC() {
 
         // Navigation
         page.makeActionBinding(
-            surfaceElements.btn_prevDriverPage.mSurfaceValue,
+            surfaceElements.btn_prevKnobSubPage.mSurfaceValue,
             deviceDriver.mAction.mPrevPage
         )
         page.makeActionBinding(
-            surfaceElements.btn_nextDriverPage.mSurfaceValue,
+            surfaceElements.btn_nextKnobSubPage.mSurfaceValue,
             deviceDriver.mAction.mNextPage
         )
 
@@ -954,7 +954,6 @@ pageTrackQC.mOnActivate = function( context )
     context.setState( 'Current Page ', newPage )
 
     lcdApi.resetDisplays( context, midiOutput )
-    
     lcdApi.displayText(context, CENTER_LCD_OFFSET, define.lcdId.center.text.LEFT_1, newPage)
 }
 
